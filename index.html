@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="a/Goal.png"><title>Редактор суперивентов</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><strong>СУПЕРИВЕНТ <b>//</b> РЕДАКТОР</strong>
+<select id="mod" title="Оформление"><option value="T">The New Order</option><option value="R">Red Flood</option></select>
+<select id="layout" title="Композиция"><option value="base">Стандарт</option><option value="wide">Событие слева</option><option value="paper">С газетой</option><option value="full">Все панели</option><option value="map">С картой</option><option value="expanded">Расширенный</option><option value="native">Игровое окно RF</option></select>
+<button id="reset" title="Восстановить позиции и размеры шаблона, сохранив тексты и изображения">Восстановить макет</button>
+<button id="undo" title="Отменить Ctrl+Z">↶</button><button id="redo" title="Повторить Ctrl+Y">↷</button>
+<span class="grow"></span><button id="projects">Мои шаблоны</button><button id="open">Открыть</button><button id="save">Сохранить</button><button id="export" class="active">Экспорт PNG</button><button id="lang" title="Язык интерфейса / Interface language">EN</button><button id="help">?</button></header>
+<main><aside id="left">
+<div class="tabs"><button class="active" id="layersTab">Слои</button><button id="assetsTab">Ресурсы</button></div>
+<section id="layers"></section>
+<section id="library" hidden><select id="source"><option value="T">The New Order</option><option value="R">Red Flood</option></select><select id="category"></select><input id="query" type="search" placeholder="Поиск по имени файла">
+<label><input type="checkbox" id="replace" checked> Заменять выбранное</label>
+<div id="gallery"></div><div class="row"><button id="prev">◀</button><span id="page"></span><button id="next">▶</button></div></section>
+<div class="row bottom"><button id="addText">+ Текст</button><button id="addImage">+ Фото</button><button id="addBox" title="Прямоугольник">+ ▭</button></div></aside>
+<article><nav><button id="leftToggle">☰</button><button id="itemMode" class="active">Слой</button><button id="groupMode">Панель</button><button id="cropMode">Кадр</button><button id="panMode" title="Перемещение вида">Перемещение</button><button class="active" id="snap" title="Выравнивание по краям и центрам. Ctrl отключает привязку">Привязка</button><span class="grow"></span><button id="minus">−</button><span id="zoom">100%</span><button id="plus">+</button><button id="fit">Вписать</button><button id="rightToggle">☷</button></nav>
+<div id="workspace"><canvas id="view"></canvas><textarea id="inline" hidden spellcheck="false"></textarea></div>
+<footer><span id="dimensions"></span><span id="info"></span><span class="grow"></span><span id="status"></span></footer>
+</article>
+<aside id="right"><h2>Параметры</h2><section id="props"></section><button id="project">Настройки холста</button></aside>
+</main>
+<input type="file" id="projectFile" accept=".json,.se" hidden><input type="file" id="imageFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+<dialog id="modal"><form method="dialog"><button class="close">×</button></form><section id="dialogBody"></section></dialog>
+<script src="art.js"></script><script src="colors.js"></script><script src="extra.js"></script><script src="catalog.js"></script><script src="templates.js"></script><script src="inline-data.js"></script><script src="inline.js"></script><script src="render.js"></script><script src="modifiers.js"></script><script src="descriptions.js"></script><script src="panels.js"></script><script src="editor.js"></script><script src="projects.js"></script><script src="language.js"></script></body></html>
+
